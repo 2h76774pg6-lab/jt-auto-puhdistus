@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#090909">
 
 <title>JT Auto Puhdistus | Auton pesu Järvenpää ja Hyvinkää</title>
-<meta name="description" content="JT Auto Puhdistus tarjoaa auton sisäpuhdistukset, ulkopesut ja Full Detailing -palvelut Järvenpäässä ja Hyvinkäällä. Varaa aika helposti WhatsAppissa.">
-<meta name="keywords" content="JT Auto Puhdistus, auton pesu, auton sisäpuhdistus, auton ulkopesu, detailing, Järvenpää, Hyvinkää">
+<meta name="description" content="JT Auto Puhdistus. Auton sisäpuhdistus, ulkopesu ja Full Detailing Järvenpäässä ja Hyvinkäällä. 14-vuotias nuori yrittäjä.">
+<meta name="keywords" content="JT Auto Puhdistus, auton pesu, auton sisäpuhdistus, ulkopesu, detailing, Järvenpää, Hyvinkää">
 <meta name="author" content="JT Auto Puhdistus">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://2h76774pg6-lab.github.io/jt-auto-puhdistus/">
@@ -24,25 +24,30 @@
 html{scroll-behavior:smooth}
 body{background:#090909;color:#f5f2eb;font-family:Arial,sans-serif;line-height:1.6}
 :root{--gold:#d5ad61;--muted:#aaa}
+
 header{position:sticky;top:0;z-index:10;background:#090909ed;border-bottom:1px solid #302719;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:21px;font-weight:800;letter-spacing:2px}
 .logo span{color:var(--gold)}
 nav a{color:#eee;text-decoration:none;margin-left:22px;font-size:13px}
 nav a:hover{color:var(--gold)}
+
 .hero{min-height:570px;display:flex;align-items:center;padding:80px 9%;background:linear-gradient(90deg,#090909 5%,#090909dc 48%,#09090940),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center/cover}
 .hero-content{max-width:650px}
 .eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
 h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:20px 0}
 h1 span{color:var(--gold)}
 .hero p{color:#ccc;max-width:480px;margin-bottom:30px}
+
 .btn{display:inline-block;background:var(--gold);color:#090909;text-decoration:none;padding:15px 25px;border:0;font-weight:bold;cursor:pointer}
 .btn:hover{background:#f0d18e}
 .btn-outline{background:transparent;color:var(--gold);border:1px solid var(--gold);margin-left:10px}
+
 section{padding:85px 8%}
 .section-title{text-align:center;margin-bottom:45px}
 .section-title small{color:var(--gold);letter-spacing:3px}
 h2{font-size:35px;margin-top:8px}
 .section-title p{color:var(--muted);margin-top:10px}
+
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{background:#141414;border:1px solid #302719;padding:30px;transition:.2s}
 .card:hover{transform:translateY(-5px);border-color:var(--gold)}
@@ -50,9 +55,11 @@ h2{font-size:35px;margin-top:8px}
 .card h3{font-size:23px;margin:17px 0 10px}
 .card p{color:#aaa;min-height:65px}
 .price{font-size:35px;color:var(--gold);font-weight:bold;margin:20px 0}
+
 .about{background:#111;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 .about img{width:100%;height:350px;object-fit:cover}
 .about p{color:#bbb;margin-top:15px}
+
 .contact{background:#111}
 .booking{max-width:650px;margin:auto;background:#151515;border:1px solid #3b3020;padding:35px}
 .booking label{display:block;color:#ddd;margin:15px 0 6px;font-size:14px}
@@ -61,8 +68,10 @@ h2{font-size:35px;margin-top:8px}
 .booking button{width:100%;margin-top:22px;font-size:15px}
 .note{font-size:12px;color:#999;margin-top:15px}
 .calendar-btn{width:100%;margin-top:12px}
+
 footer{text-align:center;padding:35px 15px;border-top:1px solid #302719;color:#999;font-size:13px}
 footer span{color:var(--gold)}
+
 @media(max-width:750px){
  header{padding:16px 5%;flex-wrap:wrap;gap:12px}
  nav a{margin-left:12px;font-size:12px}
@@ -76,6 +85,7 @@ footer span{color:var(--gold)}
 </head>
 
 <body>
+
 <header>
  <div class="logo">JT <span>AUTO PUHDISTUS</span></div>
  <nav>
@@ -86,6 +96,7 @@ footer span{color:var(--gold)}
 </header>
 
 <main>
+
 <section class="hero">
  <div class="hero-content">
   <div class="eyebrow">JÄRVENPÄÄ • HYVINKÄÄ</div>
@@ -102,6 +113,7 @@ footer span{color:var(--gold)}
   <h2>Valitse autollesi sopiva</h2>
   <p>Selkeät palvelut ja hinnat.</p>
  </div>
+
  <div class="services">
   <article class="card">
    <div class="number">01 / SISÄTILAT</div>
@@ -110,6 +122,7 @@ footer span{color:var(--gold)}
    <div class="price">20 €</div>
    <a class="btn" href="#varaa" onclick="selectService('Sisäpuhdistus')">VALITSE</a>
   </article>
+
   <article class="card">
    <div class="number">02 / ULKOPINNAT</div>
    <h3>Ulkopesu</h3>
@@ -117,6 +130,7 @@ footer span{color:var(--gold)}
    <div class="price">40 €</div>
    <a class="btn" href="#varaa" onclick="selectService('Ulkopesu')">VALITSE</a>
   </article>
+
   <article class="card">
    <div class="number">03 / KOKONAISUUS</div>
    <h3>Full Detailing</h3>
@@ -130,11 +144,13 @@ footer span{color:var(--gold)}
 <section class="about" id="meista">
  <div>
   <div class="eyebrow">JT AUTO PUHDISTUS</div>
-  <h2>Yksityiskohtiin asti puhdasta jälkeä.</h2>
-  <p>Haluamme tarjota autollesi huolellisen puhdistuksen ja hyvän lopputuloksen.</p>
+  <h2>Nuori yrittäjä. Huolellista jälkeä.</h2>
+  <p>JT Auto Puhdistuksen takana on 14-vuotias yrittäjä, jolla on intohimo autojen puhtauteen ja huolelliseen työnjälkeen.</p>
+  <p>Nuoresta iästä huolimatta tavoitteena on tarjota jokaiselle asiakkaalle huolellinen palvelu ja siisti lopputulos.</p>
   <p>Palvelemme Järvenpään ja Hyvinkään alueella.</p>
-  <p style="color:#d5ad61;margin-top:20px">Huolellisuus. Laatu. Viimeistely.</p>
+  <p style="color:#d5ad61;margin-top:20px">14-vuotias yrittäjä. Huolellisuus. Laatu. Viimeistely.</p>
  </div>
+
  <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1000&q=85" alt="Auton ammattimainen puhdistus">
 </section>
 
@@ -144,6 +160,7 @@ footer span{color:var(--gold)}
   <h2>Varaa autollesi puhdistus</h2>
   <p>Täytä tiedot ja jatka varausta WhatsAppissa.</p>
  </div>
+
  <form class="booking" id="bookingForm">
   <label for="name">Nimi</label>
   <input id="name" required placeholder="Etunimi ja sukunimi">
@@ -170,9 +187,11 @@ footer span{color:var(--gold)}
 
   <button class="btn" type="submit">JATKA WHATSAPPISSA</button>
   <button class="btn calendar-btn" type="button" onclick="downloadCalendarEvent()">LISÄÄ VARAUS KALENTERIIN</button>
+
   <p class="note">Varaus vahvistuu vasta, kun ajankohta on sovittu erikseen. Kalenteritiedosto lisää ehdotetun ajan omaan kalenteriisi, ei automaattisesti yrityksen kalenteriin.</p>
  </form>
 </section>
+
 </main>
 
 <footer>
@@ -254,5 +273,6 @@ function downloadCalendarEvent(){
  URL.revokeObjectURL(url);
 }
 </script>
+
 </body>
 </html>
