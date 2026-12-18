@@ -3,59 +3,139 @@
 <html lang="fi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JT Auto Puhdistus</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
-header{padding:25px 8%;border-bottom:1px solid #333;letter-spacing:3px;color:#d6ad60;font-weight:bold}
-.hero{padding:110px 8%;background:linear-gradient(120deg,#080808,#252016)}
-h1{font-size:clamp(45px,9vw,85px);margin:0}
-.gold{color:#d6ad60}
-.hero p{color:#ccc;font-size:19px}
-.btn{display:inline-block;background:#d6ad60;color:#090909;padding:16px 25px;text-decoration:none;font-weight:bold;margin-top:15px}
-section{padding:65px 8%}
-h2{font-size:35px}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.service{background:#191919;padding:28px;border:1px solid #444}
-.service h3{color:#d6ad60}
-.price{font-size:30px;margin-top:15px}
-footer{padding:30px;color:#999;border-top:1px solid #333}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080808;color:#fff;font-family:'DM Sans',Arial,sans-serif}
+header{padding:24px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #443820}
+.logo{font-weight:bold;letter-spacing:3px}
+.gold{color:#d8b36a}
+nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:12px}
+.hero{min-height:650px;padding:100px 9%;display:flex;align-items:center;background:linear-gradient(90deg,#080808 5%,#080808dd 55%,#08080855),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-content{max-width:700px}
+.eyebrow{color:#d8b36a;letter-spacing:4px;font-size:12px}
+h1{font:700 clamp(48px,8vw,85px)/1.05 'Playfair Display',Georgia,serif;margin:25px 0}
+.hero p{color:#ccc;line-height:1.8}
+.btn{display:inline-block;background:#d8b36a;color:#090909;text-decoration:none;padding:16px 25px;font-weight:bold;font-size:12px;letter-spacing:1px;margin-top:20px;border:0;cursor:pointer}
+section{padding:85px 9%}
+.heading{text-align:center;margin-bottom:45px}
+h2{font:600 42px 'Playfair Display',Georgia,serif}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#151412;border:1px solid #493c27;padding:32px}
+.card h3{color:#d8b36a;letter-spacing:1px}
+.card p{color:#aaa;line-height:1.8;min-height:75px}
+.price{font:40px 'Playfair Display',Georgia,serif;color:#d8b36a}
+.about{background:#111;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about img{width:100%;height:350px;object-fit:cover}
+.about p{color:#bbb;line-height:1.9}
+.contact{text-align:center;max-width:700px;margin:auto}
+.contact p{color:#aaa;line-height:1.8}
+.booking{max-width:550px;margin:30px auto;display:grid;gap:12px}
+.booking input,.booking select,.booking textarea{padding:15px;background:#171717;color:white;border:1px solid #51432c;font:inherit;width:100%}
+.booking textarea{min-height:100px}
+footer{padding:30px;text-align:center;border-top:1px solid #40331f;color:#888;font-size:12px}
+@media(max-width:700px){header{padding:20px 6%}nav a{margin-left:8px;font-size:10px}.hero{padding:80px 7%;min-height:560px}.services{grid-template-columns:1fr}.about{grid-template-columns:1fr}section{padding:65px 7%}}
 </style>
 </head>
 <body>
-<header>JT AUTO PUHDISTUS</header>
+<header>
+<div class="logo">JT <span class="gold">AUTO PUHDISTUS</span></div>
+<nav>
+<a href="#palvelut">PALVELUT</a>
+<a href="#meista">MEISTÄ</a>
+<a href="#yhteys">VARAUS</a>
+</nav>
+</header>
+
+<main>
 <div class="hero">
+<div class="hero-content">
+<div class="eyebrow">PREMIUM CAR CARE</div>
 <h1>YOUR CAR.<br><span class="gold">OUR PASSION.</span></h1>
-<p>Premium-autonpuhdistusta ja viimeistelyä.</p>
-<p class="gold">JÄRVENPÄÄ & HYVINKÄÄ</p>
-<a class="btn" href="#palvelut">TUTUSTU PALVELUIHIN</a>
+<p>Autosi ansaitsee parasta. Huolellista autonpuhdistusta ja viimeisteltyä työnjälkeä.</p>
+<div class="eyebrow">JÄRVENPÄÄ & HYVINKÄÄ</div>
+<a class="btn" href="#palvelut">TUTUSTU PALVELUIHIN →</a>
 </div>
+</div>
+
 <section id="palvelut">
-<h2>Palvelumme</h2>
+<div class="heading">
+<div class="eyebrow">PALVELUMME</div>
+<h2>Puhtautta <span class="gold">ilman kompromisseja.</span></h2>
+</div>
 <div class="services">
-<div class="service">
+<div class="card">
+<div class="eyebrow">01 / INTERIOR</div>
 <h3>SISÄPUHDISTUS</h3>
-<p>Auton sisätilojen huolellinen puhdistus.</p>
+<p>Auton sisätilojen huolellinen puhdistus ja raikas lopputulos.</p>
 <div class="price">20 €</div>
 </div>
-<div class="service">
+<div class="card">
+<div class="eyebrow">02 / EXTERIOR</div>
 <h3>ULKOPESU</h3>
-<p>Auton ulkopintojen pesu.</p>
+<p>Auton ulkopintojen pesu ja siisti, viimeistelty ulkonäkö.</p>
 <div class="price">40 €</div>
 </div>
-<div class="service">
+<div class="card">
+<div class="eyebrow">03 / COMPLETE</div>
 <h3>FULL DETAILING</h3>
-<p>Kokonaisvaltainen auton puhdistus sisältä ja ulkoa.</p>
+<p>Kokonaisvaltainen puhdistus sisältä ja ulkoa.</p>
 <div class="price">60 €</div>
 </div>
 </div>
 </section>
-<section id="yhteys">
-<h2>Ota yhteyttä</h2>
-<p>Varaa autollesi puhdistus!</p>
-<p>Palvelemme Järvenpäässä ja Hyvinkäällä.</p>
+
+<section class="about" id="meista">
+<img src="https://images.unsplash.com/photo-1607860108855-64acef9e3f7b?auto=format&fit=crop&w=1000&q=85" alt="Auton puhdas sisätila">
+<div>
+<div class="eyebrow">JT AUTO PUHDISTUS</div>
+<h2>Yksityiskohdat tekevät <span class="gold">eron.</span></h2>
+<p>Meille tärkeintä on huolellinen työ, puhdas lopputulos ja tyytyväinen asiakas. Palvelemme Järvenpäässä ja Hyvinkäällä.</p>
+<a class="btn" href="#yhteys">OTA YHTEYTTÄ</a>
+</div>
 </section>
-<footer>© 2026 JT Auto Puhdistus</footer>
+
+<section id="yhteys">
+<div class="contact">
+<div class="eyebrow">VARAA AUTOLLESI PUHDISTUS</div>
+<h2>Autosi uusi ilme <span class="gold">alkaa tästä.</span></h2>
+<p>Täytä tiedot ja luo valmis varausviesti.</p>
+<form class="booking" id="bookingForm">
+<input id="nimi" placeholder="Nimesi" required>
+<input id="auto" placeholder="Auton merkki ja malli" required>
+<select id="palvelu" required>
+<option value="">Valitse palvelu</option>
+<option>Sisäpuhtaus - 20 €</option>
+<option>Ulkopesu - 40 €</option>
+<option>Full detailing - 60 €</option>
+</select>
+<input id="aika" placeholder="Toivottu päivä ja aika">
+<textarea id="lisatiedot" placeholder="Lisätiedot"></textarea>
+<button class="btn" type="submit">LUO VARAUSVIESTI</button>
+</form>
+<p id="status">Palvelemme Järvenpäässä ja Hyvinkäällä.</p>
+</div>
+</section>
+</main>
+
+<footer>© 2026 JT AUTO PUHDISTUS · JÄRVENPÄÄ & HYVINKÄÄ</footer>
+
+<script>
+document.getElementById('bookingForm').addEventListener('submit',async function(e){
+e.preventDefault();
+const viesti='Hei! Haluaisin varata auton puhdistuksen.\nNimi: '+document.getElementById('nimi').value+'\nAuto: '+document.getElementById('auto').value+'\nPalvelu: '+document.getElementById('palvelu').value+'\nAika: '+document.getElementById('aika').value+'\nLisätiedot: '+document.getElementById('lisatiedot').value;
+try{
+await navigator.clipboard.writeText(viesti);
+document.getElementById('status').textContent='Varausviesti kopioitu! Voit nyt liittää sen viestiin.';
+}catch(error){
+document.getElementById('status').textContent=viesti;
+}
+});
+</script>
 </body>
 </html>
+
+
