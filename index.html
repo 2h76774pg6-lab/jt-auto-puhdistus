@@ -4,9 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
 <title>Luhtajoen Ratsutila</title>
+<meta name="description" content="Tervetuloa Luhtajoen Ratsutilalle. Tutustu ratsutilan tarinaan ja toimintaan.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --ink: #24231f;
+  --muted: #77736b;
+  --brown: #72523b;
+  --cream: #f5f2eb;
+  --white: #fff;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -18,10 +33,15 @@ html {
 }
 
 body {
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
   background: white;
-  color: #242424;
-  font-family: Arial, sans-serif;
   overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 #horseCanvas {
@@ -29,130 +49,689 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 2;
+  z-index: 3;
   pointer-events: none;
 }
 
-.section {
-  min-height: 100vh;
-  position: relative;
+header {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 23px 6%;
   display: flex;
   align-items: center;
-  padding: 10%;
+  justify-content: space-between;
+  background: rgba(255,255,255,.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0,0,0,.06);
 }
 
-.intro {
-  height: 110vh;
+.logo {
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: .3px;
 }
 
-.history {
-  min-height: 120vh;
-  justify-content: flex-start;
+.logo span {
+  display: block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 3px;
 }
 
-.history-content {
+nav {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+nav a {
+  transition: color .2s;
+}
+
+nav a:hover {
+  color: var(--brown);
+}
+
+.menu-button {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+section {
   position: relative;
-  z-index: 3;
-  max-width: 650px;
-  background: rgba(255,255,255,.82);
-  padding: 25px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.hero {
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 130px 10% 80px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  max-width: 560px;
+  pointer-events: none;
+}
+
+.eyebrow {
+  color: var(--brown);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+h1, h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+  line-height: 1.08;
 }
 
 h1 {
-  font-size: clamp(40px, 8vw, 90px);
-  font-weight: 400;
-  letter-spacing: -4px;
+  font-size: clamp(48px, 7vw, 94px);
+  max-width: 650px;
+}
+
+.hero p {
+  margin-top: 25px;
+  max-width: 370px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 10%;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #777;
+  z-index: 5;
+}
+
+.scroll-hint::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 45px;
+  background: var(--brown);
+  margin: 15px auto 0;
+}
+
+.jump-obstacle {
+  position: absolute;
+  z-index: 2;
+  right: 12%;
+  bottom: 17%;
+  width: 190px;
+  height: 105px;
+  opacity: .8;
+}
+
+.jump-obstacle .rail {
+  position: absolute;
+  width: 180px;
+  height: 9px;
+  background: #806047;
+  border: 1px solid #59422e;
+  transform: rotate(-10deg);
+  top: 30px;
+}
+
+.jump-obstacle .rail.second {
+  top: 52px;
+  transform: rotate(10deg);
+  background: #eee5d9;
+}
+
+.jump-obstacle .post {
+  position: absolute;
+  width: 8px;
+  height: 100px;
+  bottom: 0;
+  background: #806047;
+}
+
+.jump-obstacle .post.left { left: 5px; }
+.jump-obstacle .post.right { right: 5px; }
+
+.intro {
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  padding: 100px 10%;
+}
+
+.section-content {
+  position: relative;
+  z-index: 5;
+  max-width: 560px;
+}
+
+.section-content p {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+  margin-top: 24px;
 }
 
 h2 {
-  font-size: clamp(35px, 7vw, 75px);
-  font-weight: 400;
+  font-size: clamp(40px, 6vw, 76px);
 }
 
-.subtitle {
-  font-size: 17px;
-  color: #777;
-  margin-top: 20px;
+.history {
+  background: #fff;
+  padding: 130px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.year {
-  font-size: clamp(75px, 15vw, 150px);
-  font-weight: 600;
-  letter-spacing: -7px;
+.history-heading {
+  position: relative;
+  z-index: 5;
+  max-width: 600px;
+}
+
+.history-list {
+  margin-top: 90px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  position: relative;
+  z-index: 5;
+}
+
+.history-item {
+  border-top: 1px solid #c9c1b6;
+  padding-top: 25px;
   opacity: 0;
-  transform: translateY(70px);
-  transition: all 1.2s ease;
+  transform: translateY(35px);
+  transition: opacity 1s, transform 1s;
 }
 
-.year.visible {
+.history-item.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.description {
-  font-size: 19px;
-  margin-top: 10px;
-  color: #777;
+.year {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(55px, 9vw, 110px);
+  color: var(--brown);
+  line-height: 1;
 }
 
-.spacer {
-  height: 50vh;
+.history-item h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin-top: 20px;
+}
+
+.history-item p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 380px;
+  margin-top: 12px;
+}
+
+.arena {
+  min-height: 110vh;
+  background:
+    linear-gradient(rgba(30,25,20,.48), rgba(30,25,20,.68)),
+    linear-gradient(160deg, #c8b49b 0%, #a48b70 45%, #6d5947 100%);
+  display: flex;
+  align-items: center;
+  padding: 100px 10%;
+  color: white;
+}
+
+.arena::before {
+  content: "";
+  position: absolute;
+  inset: 12% 5% 0;
+  border: 1px solid rgba(255,255,255,.16);
+  border-bottom: 0;
+  pointer-events: none;
+}
+
+.arena .section-content {
+  max-width: 520px;
+}
+
+.arena .eyebrow {
+  color: #e7c9a7;
+}
+
+.arena .section-content p {
+  color: rgba(255,255,255,.75);
+}
+
+.arena-lines {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 22%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,.035) 0px,
+    rgba(255,255,255,.035) 2px,
+    transparent 2px,
+    transparent 13px
+  );
+}
+
+.facilities {
+  background: #f5f2eb;
+  padding: 130px 10%;
+}
+
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  margin-top: 70px;
+  position: relative;
+  z-index: 5;
+}
+
+.facility {
+  border-top: 1px solid #c8c0b5;
+  padding-top: 25px;
+}
+
+.facility-number {
+  color: var(--brown);
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+}
+
+.facility h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin-top: 18px;
+}
+
+.facility p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.contact {
+  background: #27231f;
+  color: white;
+  min-height: 75vh;
+  padding: 120px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact .eyebrow {
+  color: #c9a989;
+}
+
+.contact p {
+  color: rgba(255,255,255,.65);
+  line-height: 1.9;
+  margin-top: 25px;
+  max-width: 450px;
+}
+
+.contact a {
+  display: inline-block;
+  margin-top: 35px;
+  border: 1px solid rgba(255,255,255,.4);
+  padding: 17px 27px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  width: fit-content;
+  transition: background .3s;
+}
+
+.contact a:hover {
+  background: white;
+  color: #27231f;
+}
+
+footer {
+  background: #1d1a17;
+  color: rgba(255,255,255,.5);
+  padding: 28px 10%;
+  font-size: 10px;
+  letter-spacing: 1px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s, transform 1s;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+  transition: opacity .6s;
+}
+
+#loading.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-mark {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+}
+
+.loader-small {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 17px 6%;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: white;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .hero {
+    padding: 130px 7% 70px;
+    align-items: flex-start;
+  }
+
+  .hero-content {
+    margin-top: 55px;
+  }
+
+  h1 {
+    font-size: 54px;
+  }
+
+  .jump-obstacle {
+    right: 5%;
+    bottom: 13%;
+    transform: scale(.7);
+    transform-origin: bottom right;
+  }
+
+  .intro, .history, .arena, .facilities, .contact {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .history-list {
+    grid-template-columns: 1fr;
+    gap: 55px;
+    margin-top: 55px;
+  }
+
+  .facilities-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .arena {
+    min-height: 100vh;
+  }
+
+  footer {
+    padding: 25px 7%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<div id="loading">
+  <div class="loader-mark">Luhtajoen Ratsutila</div>
+  <div class="loader-small">Ladataan sivustoa</div>
+</div>
+
+<header>
+  <a class="logo" href="#alku">
+    Luhtajoen Ratsutila
+    <span>Hevosten koti</span>
+  </a>
+
+  <button class="menu-button" id="menuButton" aria-label="Avaa valikko">☰</button>
+
+  <nav id="navigation">
+    <a href="#alku">Etusivu</a>
+    <a href="#tarina">Tarina</a>
+    <a href="#historia">Historia</a>
+    <a href="#maneesi">Maneesi</a>
+    <a href="#toiminta">Toiminta</a>
+    <a href="#yhteys">Yhteystiedot</a>
+  </nav>
+</header>
+
 <canvas id="horseCanvas"></canvas>
 
-<section class="section intro">
-  <div>
-    <h1>Luhtajoen<br>Ratsutila</h1>
-    <p class="subtitle">Hevosten ja ratsastuksen maailma</p>
-  </div>
-</section>
+<main>
 
-<section class="section history">
-  <div class="history-content">
-    <p class="subtitle">TARINAMME</p>
-    <h2>Historia</h2>
-
-    <div class="spacer"></div>
-
-    <div class="year reveal">2000</div>
-    <p class="description">
-      Luhtajoen Ratsutila perustettiin.
-    </p>
-
-    <div class="spacer"></div>
-
-    <div class="year reveal">2008</div>
-    <p class="description">
-      Ratsutila sai Suomen Ratsastajainliiton hyväksynnän.
+<section class="hero" id="alku">
+  <div class="hero-content">
+    <div class="eyebrow">Tervetuloa Luhtajoelle</div>
+    <h1>Hevosten<br>oma maailma.</h1>
+    <p>
+      Luhtajoen Ratsutila. Paikka, jossa hevosharrastus,
+      yhdessä tekeminen ja hevosten hyvinvointi kohtaavat.
     </p>
   </div>
+
+  <div class="jump-obstacle" aria-hidden="true">
+    <div class="post left"></div>
+    <div class="post right"></div>
+    <div class="rail"></div>
+    <div class="rail second"></div>
+  </div>
+
+  <div class="scroll-hint">Vieritä alaspäin</div>
 </section>
 
-<section class="section">
-  <div class="history-content">
-    <h2>Luhtajoen Ratsutila</h2>
-    <p class="subtitle">
-      Tervetuloa tutustumaan ratsutilaamme.
+<section class="intro" id="tarina">
+  <div class="section-content fade-in">
+    <div class="eyebrow">Luhtajoen Ratsutila</div>
+    <h2>Enemmän kuin ratsutila.</h2>
+    <p>
+      Luhtajoen Ratsutilalla hevonen on kaiken keskipisteessä.
+      Täällä jokainen päivä rakentuu hevosten ja ihmisten
+      yhteisestä tekemisestä.
     </p>
   </div>
 </section>
+
+<section class="history" id="historia">
+  <div class="history-heading fade-in">
+    <div class="eyebrow">Matka vuosien varrella</div>
+    <h2>Tarina, joka jatkuu.</h2>
+    <p style="color:#77736b;line-height:1.9;margin-top:20px;font-size:14px">
+      Luhtajoen Ratsutilan historia ja tärkeät vuodet.
+    </p>
+  </div>
+
+  <div class="history-list">
+    <article class="history-item">
+      <div class="year">2000</div>
+      <h3>Alku</h3>
+      <p>
+        Luhtajoen Ratsutilan tarinan ensimmäinen vuosiluku.
+        Tähän voit lisätä tarkemman kuvauksen ratsutilan
+        perustamisesta ja sen alkuvaiheista.
+      </p>
+    </article>
+
+    <article class="history-item">
+      <div class="year">2008</div>
+      <h3>Uusi vaihe</h3>
+      <p>
+        Tärkeä vuosi ratsutilan historiassa.
+        Tähän voit lisätä tiedot vuoden tapahtumista
+        ja ratsutilan kehityksestä.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="arena" id="maneesi">
+  <div class="section-content fade-in">
+    <div class="eyebrow">Harjoittelu ja ratsastus</div>
+    <h2>Matka jatkuu maneesiin.</h2>
+    <p>
+      Ratsastus jatkuu myös sisätiloissa. Maneesi tarjoaa
+      ympäristön harjoitteluun ja hevosten kanssa työskentelyyn.
+    </p>
+  </div>
+  <div class="arena-lines"></div>
+</section>
+
+<section class="facilities" id="toiminta">
+  <div class="fade-in">
+    <div class="eyebrow">Tutustu ratsutilaan</div>
+    <h2>Elämää hevosten kanssa.</h2>
+  </div>
+
+  <div class="facilities-grid">
+    <article class="facility fade-in">
+      <div class="facility-number">01</div>
+      <h3>Hevoset</h3>
+      <p>
+        Hevosten hyvinvointi ja päivittäinen hoito
+        ovat ratsutilan toiminnan tärkeä osa.
+      </p>
+    </article>
+
+    <article class="facility fade-in">
+      <div class="facility-number">02</div>
+      <h3>Ratsastus</h3>
+      <p>
+        Ratsastukseen ja hevosten kanssa toimimiseen
+        liittyvää toimintaa ratsutilan ympäristössä.
+      </p>
+    </article>
+
+    <article class="facility fade-in">
+      <div class="facility-number">03</div>
+      <h3>Maneesi</h3>
+      <p>
+        Sisätilat tarjoavat mahdollisuuden harjoitteluun
+        eri vuodenaikoina.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="contact" id="yhteys">
+  <div class="eyebrow">Luhtajoen Ratsutila</div>
+  <h2>Ota yhteyttä.</h2>
+  <p>
+    Haluatko tietää lisää Luhtajoen Ratsutilasta?
+    Ota yhteyttä ja kysy lisää toiminnasta.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <span>© <span id="yearNow"></span> Luhtajoen Ratsutila</span>
+  <span>Hevosten koti</span>
+  <span>3D-hevosmalli: Bay Horse, vinish.dev, CC BY 4.0</span>
+</footer>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
 
 <script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-import { GLTFLoader } from
-'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
-
-const canvas = document.querySelector('#horseCanvas');
+const canvas = document.getElementById("horseCanvas");
+const loading = document.getElementById("loading");
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xffffff);
 
 const camera = new THREE.PerspectiveCamera(
   35,
@@ -161,134 +740,225 @@ const camera = new THREE.PerspectiveCamera(
   100
 );
 
-camera.position.set(0, 2, 8);
+camera.position.set(0, 2.1, 10);
+camera.lookAt(0, 1.1, 0);
 
 const renderer = new THREE.WebGLRenderer({
   canvas,
-  alpha: false,
+  alpha: true,
   antialias: true
 });
 
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(
-  Math.min(window.devicePixelRatio, 2)
-);
-
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
 
-scene.add(new THREE.HemisphereLight(
-  0xffffff, 0x8c8175, 2
-));
+scene.add(new THREE.HemisphereLight(0xffffff, 0x80664c, 2));
 
-const light = new THREE.DirectionalLight(
-  0xffffff, 3
-);
-light.position.set(3, 6, 5);
-scene.add(light);
+const mainLight = new THREE.DirectionalLight(0xffffff, 3);
+mainLight.position.set(3, 7, 5);
+scene.add(mainLight);
 
-let horse;
-let mixer;
+const fillLight = new THREE.DirectionalLight(0xffffff, 1.3);
+fillLight.position.set(-5, 3, -4);
+scene.add(fillLight);
+
+let horse = null;
+let mixer = null;
+let actions = {};
+let currentAction = null;
 let clock = new THREE.Clock();
+
+let horseLoaded = false;
 
 const loader = new GLTFLoader();
 
 loader.load(
-  './horse.glb',
+  "https://vinish-models.pages.dev/horses/bay-horse.glb",
+
   (gltf) => {
     horse = gltf.scene;
 
-    const box = new THREE.Box3().setFromObject(horse);
-    const size = box.getSize(new THREE.Vector3());
-    const center = box.getCenter(new THREE.Vector3());
+    horse.scale.setScalar(1);
 
-    horse.position.sub(center);
+    // Malli on alun perin suunnattu +Z-suuntaan.
+    // Käännös tekee hevosesta sivusuunnassa liikkuvan.
+    horse.rotation.y = Math.PI / 2;
 
-    const scale = 2.8 / Math.max(
-      size.x, size.y, size.z
-    );
-
-    horse.scale.setScalar(scale);
-
-    horse.position.y = -0.5;
+    horse.position.set(-3.5, 0, 0);
 
     scene.add(horse);
 
-    if (gltf.animations.length > 0) {
-      mixer = new THREE.AnimationMixer(horse);
+    mixer = new THREE.AnimationMixer(horse);
 
-      gltf.animations.forEach((clip) => {
-        mixer.clipAction(clip).play();
-      });
-    }
+    gltf.animations.forEach((clip) => {
+      actions[clip.name] = mixer.clipAction(clip);
+    });
+
+    playAnimation("Gallop");
+
+    horseLoaded = true;
+
+    loading.classList.add("hidden");
+    setTimeout(() => loading.remove(), 700);
   },
+
   undefined,
+
   (error) => {
-    console.error('Horse model could not load:', error);
+    console.error("Hevosen lataaminen epäonnistui:", error);
+    loading.innerHTML = `
+      <div class="loader-mark">Luhtajoen Ratsutila</div>
+      <div class="loader-small">
+        Hevosen lataaminen epäonnistui. Tarkista verkkoyhteys.
+      </div>
+    `;
   }
 );
 
-// Scroll controls
+function playAnimation(name) {
+  if (!actions[name]) return;
 
-let scrollProgress = 0;
+  const next = actions[name];
 
-window.addEventListener('scroll', () => {
+  if (currentAction === next) return;
+
+  next.reset();
+  next.fadeIn(0.35);
+  next.play();
+
+  if (currentAction) {
+    currentAction.fadeOut(0.35);
+  }
+
+  currentAction = next;
+}
+
+const clamp = (value, min, max) =>
+  Math.max(min, Math.min(max, value));
+
+function getScrollProgress() {
   const maxScroll =
-    document.documentElement.scrollHeight -
-    window.innerHeight;
+    document.documentElement.scrollHeight - window.innerHeight;
 
-  scrollProgress = Math.max(
-    0,
-    Math.min(1, window.scrollY / maxScroll)
+  return maxScroll > 0
+    ? clamp(window.scrollY / maxScroll, 0, 1)
+    : 0;
+}
+
+function updateHorse() {
+  if (!horseLoaded || !horse) return;
+
+  const progress = getScrollProgress();
+
+  // Hevonen etenee koko sivun mukana.
+  const startX = -3.5;
+  const endX = 3.5;
+
+  horse.position.x = THREE.MathUtils.lerp(
+    startX,
+    endX,
+    progress
   );
 
-  document.querySelectorAll('.reveal').forEach((el) => {
-    const rect = el.getBoundingClientRect();
+  // Ensimmäisessä osassa hevonen hyppää esteen yli.
+  const jumpStart = 0.025;
+  const jumpEnd = 0.17;
 
-    if (rect.top < window.innerHeight * 0.8) {
-      el.classList.add('visible');
-    }
-  });
-});
+  let jump = 0;
 
-// Animation
+  if (progress > jumpStart && progress < jumpEnd) {
+    const t = (progress - jumpStart) / (jumpEnd - jumpStart);
+    jump = Math.sin(t * Math.PI) * 1.25;
+  }
+
+  horse.position.y = jump;
+
+  // Laukka alussa, käynti keskiosassa ja laukka lopussa.
+  if (progress < 0.28) {
+    playAnimation("Gallop");
+  } else if (progress < 0.68) {
+    playAnimation("Walk");
+  } else {
+    playAnimation("Gallop");
+  }
+
+  // Maneesiosassa hevonen pysyy hieman lähempänä keskikohtaa.
+  const arenaStart = 0.55;
+  const arenaEnd = 0.82;
+
+  if (progress > arenaStart && progress < arenaEnd) {
+    const t = (progress - arenaStart) / (arenaEnd - arenaStart);
+    horse.position.z = Math.sin(t * Math.PI) * 0.2;
+  } else {
+    horse.position.z = 0;
+  }
+}
 
 function animate() {
   requestAnimationFrame(animate);
 
-  const delta = clock.getDelta();
+  const delta = Math.min(clock.getDelta(), 0.05);
 
-  if (mixer) mixer.update(delta);
-
-  if (horse) {
-    // Horse moves with the page scroll
-    const targetX = -2.2 + scrollProgress * 4.4;
-
-    horse.position.x +=
-      (targetX - horse.position.x) * 0.06;
-
-    // Natural movement
-    horse.rotation.y =
-      Math.sin(scrollProgress * Math.PI) * 0.15;
-
-    horse.position.y =
-      -0.5 + Math.sin(scrollProgress * Math.PI * 2) * 0.12;
+  if (mixer) {
+    mixer.update(delta);
   }
+
+  updateHorse();
 
   renderer.render(scene, camera);
 }
 
 animate();
 
-window.addEventListener('resize', () => {
+window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
 
-  renderer.setSize(
-    window.innerWidth,
-    window.innerHeight
-  );
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 });
+
+// Valikon toiminta
+const menuButton = document.getElementById("menuButton");
+const navigation = document.getElementById("navigation");
+
+menuButton.addEventListener("click", () => {
+  navigation.classList.toggle("open");
+});
+
+navigation.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("open");
+  });
+});
+
+// Tekstien ilmestyminen vieritettäessä
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      }
+    });
+  },
+  {
+    threshold: 0.18
+  }
+);
+
+document.querySelectorAll(".fade-in, .history-item").forEach((element) => {
+  observer.observe(element);
+});
+
+// Automaattinen vuosiluku alatunnisteeseen
+document.getElementById("yearNow").textContent =
+  new Date().getFullYear();
+
 </script>
 
 </body>
 </html>
+
