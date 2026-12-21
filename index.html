@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luhtajoen Ratsutila</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: white;
+  color: #242424;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+#horseCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.section {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 10%;
+}
+
+.intro {
+  height: 110vh;
+}
+
+.history {
+  min-height: 120vh;
+  justify-content: flex-start;
+}
+
+.history-content {
+  position: relative;
+  z-index: 3;
+  max-width: 650px;
+  background: rgba(255,255,255,.82);
+  padding: 25px;
+}
+
+h1 {
+  font-size: clamp(40px, 8vw, 90px);
+  font-weight: 400;
+  letter-spacing: -4px;
+}
+
+h2 {
+  font-size: clamp(35px, 7vw, 75px);
+  font-weight: 400;
+}
+
+.subtitle {
+  font-size: 17px;
+  color: #777;
+  margin-top: 20px;
+}
+
+.year {
+  font-size: clamp(75px, 15vw, 150px);
+  font-weight: 600;
+  letter-spacing: -7px;
+  opacity: 0;
+  transform: translateY(70px);
+  transition: all 1.2s ease;
+}
+
+.year.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.description {
+  font-size: 19px;
+  margin-top: 10px;
+  color: #777;
+}
+
+.spacer {
+  height: 50vh;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="horseCanvas"></canvas>
+
+<section class="section intro">
+  <div>
+    <h1>Luhtajoen<br>Ratsutila</h1>
+    <p class="subtitle">Hevosten ja ratsastuksen maailma</p>
+  </div>
+</section>
+
+<section class="section history">
+  <div class="history-content">
+    <p class="subtitle">TARINAMME</p>
+    <h2>Historia</h2>
+
+    <div class="spacer"></div>
+
+    <div class="year reveal">2000</div>
+    <p class="description">
+      Luhtajoen Ratsutila perustettiin.
+    </p>
+
+    <div class="spacer"></div>
+
+    <div class="year reveal">2008</div>
+    <p class="description">
+      Ratsutila sai Suomen Ratsastajainliiton hyväksynnän.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="history-content">
+    <h2>Luhtajoen Ratsutila</h2>
+    <p class="subtitle">
+      Tervetuloa tutustumaan ratsutilaamme.
+    </p>
+  </div>
+</section>
+
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+import { GLTFLoader } from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+
+const canvas = document.querySelector('#horseCanvas');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xffffff);
+
+const camera = new THREE.PerspectiveCamera(
+  35,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  100
+);
+
+camera.position.set(0, 2, 8);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  alpha: false,
+  antialias: true
+});
+
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio, 2)
+);
+
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+scene.add(new THREE.HemisphereLight(
+  0xffffff, 0x8c8175, 2
+));
+
+const light = new THREE.DirectionalLight(
+  0xffffff, 3
+);
+light.position.set(3, 6, 5);
+scene.add(light);
+
+let horse;
+let mixer;
+let clock = new THREE.Clock();
+
+const loader = new GLTFLoader();
+
+loader.load(
+  './horse.glb',
+  (gltf) => {
+    horse = gltf.scene;
+
+    const box = new THREE.Box3().setFromObject(horse);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+
+    horse.position.sub(center);
+
+    const scale = 2.8 / Math.max(
+      size.x, size.y, size.z
+    );
+
+    horse.scale.setScalar(scale);
+
+    horse.position.y = -0.5;
+
+    scene.add(horse);
+
+    if (gltf.animations.length > 0) {
+      mixer = new THREE.AnimationMixer(horse);
+
+      gltf.animations.forEach((clip) => {
+        mixer.clipAction(clip).play();
+      });
+    }
+  },
+  undefined,
+  (error) => {
+    console.error('Horse model could not load:', error);
+  }
+);
+
+// Scroll controls
+
+let scrollProgress = 0;
+
+window.addEventListener('scroll', () => {
+  const maxScroll =
+    document.documentElement.scrollHeight -
+    window.innerHeight;
+
+  scrollProgress = Math.max(
+    0,
+    Math.min(1, window.scrollY / maxScroll)
+  );
+
+  document.querySelectorAll('.reveal').forEach((el) => {
+    const rect = el.getBoundingClientRect();
+
+    if (rect.top < window.innerHeight * 0.8) {
+      el.classList.add('visible');
+    }
+  });
+});
+
+// Animation
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const delta = clock.getDelta();
+
+  if (mixer) mixer.update(delta);
+
+  if (horse) {
+    // Horse moves with the page scroll
+    const targetX = -2.2 + scrollProgress * 4.4;
+
+    horse.position.x +=
+      (targetX - horse.position.x) * 0.06;
+
+    // Natural movement
+    horse.rotation.y =
+      Math.sin(scrollProgress * Math.PI) * 0.15;
+
+    horse.position.y =
+      -0.5 + Math.sin(scrollProgress * Math.PI * 2) * 0.12;
+  }
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+  );
+});
+</script>
+
+</body>
+</html>
