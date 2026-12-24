@@ -1,221 +1,11 @@
 
-<!DOCTYPE html>
-<html lang="fi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JT Auto Puhdistus | Järvenpää ja Hyvinkää</title>
-<meta name="description" content="Auton sisätilojen puhdistus, ulkopesu ja kokonaispuhdistus Järvenpäässä ja Hyvinkäällä.">
-<style>
-:root {
-  --bg:#090b0f;--panel:#12161d;--panel2:#191f29;
-  --line:#28313d;--text:#f4f6f8;--muted:#aab5c2;
-  --blue:#9fcfff;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);
-font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,textarea,select{font:inherit}
-.wrap{max-width:1080px;margin:auto;padding:20px}
-.top{display:flex;align-items:center;justify-content:space-between;
-gap:16px;padding:12px 0 22px;border-bottom:1px solid var(--line)}
-.brand{display:flex;gap:12px;align-items:center}
-.logo{width:48px;height:48px;border:1px solid #8794a3;
-border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:19px}
-.brand strong{display:block;letter-spacing:.08em}
-.brand small,.eyebrow{color:var(--muted);font-size:11px;
-letter-spacing:.16em;text-transform:uppercase}
-.nav{display:flex;gap:8px;flex-wrap:wrap}
-.nav a,.btn{border:1px solid var(--line);background:var(--panel2);
-color:var(--text);padding:11px 15px;border-radius:10px;
-cursor:pointer;text-decoration:none;display:inline-flex;
-align-items:center;justify-content:center}
-.nav a:hover,.btn:hover{border-color:#9eacbc}
-.btn.primary{background:#e8edf2;color:#10151c;
-border-color:#e8edf2;font-weight:750}
-.hero{padding:58px 0 38px;display:grid;
-grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
-.hero h1{font-size:clamp(39px,7vw,72px);line-height:.98;
-letter-spacing:-.055em;margin:14px 0 18px}
-.hero p{color:var(--muted);max-width:590px}
-.coverage{display:block;margin:10px 0;padding:13px 16px;
-border:1px solid #657487;border-radius:12px;background:#151d27;
-font-size:clamp(19px,3vw,27px);font-weight:850;text-align:center}
-.hero-art{min-height:245px;border:1px solid var(--line);
-border-radius:20px;background:radial-gradient(ellipse at 50% 65%,
-#354353 0,#18212c 38%,#10151d 72%);display:grid;place-items:center}
-.car{font-size:112px;filter:grayscale(1)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.section{padding:30px 0;scroll-margin-top:20px}
-.section h2{font-size:29px;margin:0 0 6px}
-.sub{color:var(--muted);margin:0 0 20px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card,.panel{background:var(--panel);border:1px solid var(--line);
-border-radius:16px;padding:19px}
-.card h3{margin:8px 0 4px}
-.price{font-size:30px;font-weight:850;margin:14px 0}
-.muted{color:var(--muted)}
-.tag{display:inline-block;color:var(--blue);font-size:11px;
-text-transform:uppercase;letter-spacing:.13em}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{display:grid;gap:6px;margin:12px 0}
-.field label{color:var(--muted);font-size:13px}
-.field input,.field textarea,.field select{width:100%;padding:13px;
-border-radius:10px;border:1px solid var(--line);
-background:#0d1117;color:var(--text)}
-.field textarea{min-height:82px;resize:vertical}
-.notice{padding:13px;border-radius:10px;background:#14251c;
-color:#b8f0cd;border:1px solid #28543a;margin-top:12px}
-.notice.error{background:#2a1717;color:#ffd2d2;border-color:#653333}
-.info{padding:14px;border:1px solid var(--line);border-radius:12px;
-color:var(--muted);font-size:13px;margin-top:14px}
-button:disabled{opacity:.55;cursor:not-allowed}
-footer{border-top:1px solid var(--line);margin-top:42px;
-padding:24px 0;color:var(--muted);font-size:13px}
-@media(max-width:720px){
-.wrap{padding:15px}.top{align-items:flex-start;flex-direction:column}
-.hero{grid-template-columns:1fr;padding:40px 0 24px}
-.hero-art{min-height:155px}.car{font-size:78px}
-.cards,.grid2{grid-template-columns:1fr}.nav{width:100%}
-.nav a{flex:1}
-}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="top">
-  <div class="brand">
-    <div class="logo">JT</div>
-    <div>
-      <strong>JT AUTO PUHDISTUS</strong>
-      <small>Auton puhdistus · Huolellista jälkeä</small>
-    </div>
-  </div>
-  <nav class="nav" aria-label="Päänavigaatio">
-    <a href="#etusivu">Etusivu</a>
-    <a href="#palvelut">Palvelut</a>
-    <a href="#varaa">Varaa aika</a>
-  </nav>
-</header>
-
-<main>
-<section id="etusivu" class="hero">
-  <div>
-    <div class="eyebrow">Auton puhdistuspalvelut</div>
-    <h1>Puhtaampi auto.<br><span style="color:#9baaba">Parempi fiilis.</span></h1>
-    <div class="coverage">PALVELEMME JÄRVENPÄÄSSÄ JA HYVINKÄÄLLÄ</div>
-    <p>Valitse autollesi sopiva puhdistuspalvelu ja lähetä varauspyyntö helposti. Sovitaan sopiva ajankohta ja työn yksityiskohdat.</p>
-    <div class="actions">
-      <a class="btn primary" href="#varaa">Varaa puhdistus</a>
-      <a class="btn" href="#palvelut">Katso palvelut</a>
-    </div>
-  </div>
-  <div class="hero-art" aria-label="Auto">
-    <div class="car">🚘</div>
-  </div>
-</section>
-
-<section class="section" id="palvelut">
-  <h2>Palvelut ja hinnat</h2>
-  <p class="sub">Valitse sopiva puhdistus autollesi.</p>
-  <div class="cards">
-    <article class="card">
-      <span class="tag">Sisätilat</span>
-      <h3>Sisätilojen puhdistus</h3>
-      <p class="muted">Auton sisätilojen siistiminen ja puhdistus.</p>
-      <div class="price">20 €</div>
-      <button class="btn choose" type="button" data-service="interior">Valitse palvelu</button>
-    </article>
-    <article class="card">
-      <span class="tag">Ulkopinnat</span>
-      <h3>Ulkopesu</h3>
-      <p class="muted">Auton ulkopintojen pesu ja siistiminen.</p>
-      <div class="price">60 €</div>
-      <button class="btn choose" type="button" data-service="exterior">Valitse palvelu</button>
-    </article>
-    <article class="card">
-      <span class="tag">Koko auto</span>
-      <h3>Kokonaispuhdistus</h3>
-      <p class="muted">Sisätilojen puhdistus sekä auton ulkopesu.</p>
-      <div class="price">80 €</div>
-      <button class="btn choose" type="button" data-service="full">Valitse palvelu</button>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="varaa">
-  <div class="eyebrow">Ajanvaraus</div>
-  <h2>Varaa auton puhdistus</h2>
-  <p class="sub">Täytä tiedot ja lähetä varauspyyntö.</p>
-  <div class="panel">
-    <form id="bookingForm">
-      <div class="grid2">
-        <div class="field">
-          <label for="customer">Nimi</label>
-          <input id="customer" required autocomplete="name" placeholder="Etunimi ja sukunimi">
-        </div>
-        <div class="field">
-          <label for="phone">Puhelinnumero</label>
-          <input id="phone" required type="tel" autocomplete="tel" placeholder="Puhelinnumero">
-        </div>
-      </div>
-      <div class="field">
-        <label for="area">Palvelualue</label>
-        <select id="area" required>
-          <option value="">Valitse paikkakunta</option>
-          <option value="Järvenpää">Järvenpää</option>
-          <option value="Hyvinkää">Hyvinkää</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="service">Palvelu</label>
-        <select id="service" required>
-          <option value="interior">Sisätilojen puhdistus · 20 €</option>
-          <option value="exterior">Ulkopesu · 60 €</option>
-          <option value="full">Kokonaispuhdistus · 80 €</option>
-        </select>
-      </div>
-      <div class="grid2">
-        <div class="field">
-          <label for="date">Toivottu päivä</label>
-          <input id="date" type="date" required>
-        </div>
-        <div class="field">
-          <label for="time">Toivottu aika</label>
-          <input id="time" type="time" required>
-        </div>
-      </div>
-      <div class="field">
-        <label for="carinfo">Auton tiedot ja lisätiedot (valinnainen)</label>
-        <textarea id="carinfo" placeholder="Esim. auton merkki, malli ja lisätoiveet"></textarea>
-      </div>
-      <button class="btn primary" id="submitButton" type="submit">Lähetä varauspyyntö</button>
-      <div id="formNotice" aria-live="polite"></div>
-    </form>
-  </div>
-  <div class="info">
-    Varauspyyntö tallennetaan tietokantaan. Sen jälkeen WhatsApp avautuu valmiilla viestillä. Varaus vahvistetaan erikseen.
-  </div>
-</section>
-</main>
-
-<footer>
-  © <span id="year"></span> JT Auto Puhdistus · Järvenpää ja Hyvinkää.
-</footer>
-</div>
-
 <script>
 "use strict";
 
-// SUPABASE-YHTEYS
 const SUPABASE_URL = "https://cynpylktmklafwmlqfbx.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_kcitIk07thHz5fIUzVILDQ_CXfPAAKe";
-
-// WHATSAPP-NUMERO
 const WHATSAPP_NUMBER = "358406696794";
 
-// PALVELUT JA HINNAT
 const prices = {
   interior: 20,
   exterior: 60,
@@ -238,7 +28,6 @@ function showNotice(message, isError = false) {
   notice.textContent = message;
 }
 
-// PALVELUN VALINTA
 document.querySelectorAll(".choose").forEach(button => {
   button.addEventListener("click", () => {
     document.getElementById("service").value = button.dataset.service;
@@ -246,17 +35,14 @@ document.querySelectorAll(".choose").forEach(button => {
   });
 });
 
-// PÄIVÄMÄÄRÄN RAJAUS
 const today = new Date();
 const localToday = new Date(
   today.getTime() - today.getTimezoneOffset() * 60000
 ).toISOString().slice(0, 10);
-dateInput.min = localToday;
 
-// VUOSI
+dateInput.min = localToday;
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// VARAUKSEN TALLENNUS
 form.addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -284,7 +70,7 @@ form.addEventListener("submit", async event => {
 
   submitButton.disabled = true;
   submitButton.textContent = "Tallennetaan...";
-  showNotice("Tallennetaan varauspyyntöä...");
+  showNotice("Tallennetaan varausta...");
 
   try {
     const response = await fetch(
@@ -294,7 +80,7 @@ form.addEventListener("submit", async event => {
         headers: {
           "Content-Type": "application/json",
           "apikey": SUPABASE_PUBLISHABLE_KEY,
-          "Prefer": "return=representation"
+          "Prefer": "return=minimal"
         },
         body: JSON.stringify({
           customer_name: data.name,
@@ -310,22 +96,9 @@ form.addEventListener("submit", async event => {
       }
     );
 
-    const responseText = await response.text();
-
     if (!response.ok) {
-      throw new Error("Supabase " + response.status + ": " + responseText);
-    }
-
-    // Varmistetaan, että tietokanta palautti tallennetun varauksen.
-    let savedRows;
-    try {
-      savedRows = JSON.parse(responseText);
-    } catch {
-      savedRows = null;
-    }
-
-    if (!Array.isArray(savedRows) || savedRows.length === 0) {
-      throw new Error("Tietokanta ei vahvistanut varauksen tallennusta.");
+      const errorText = await response.text();
+      throw new Error("Supabase " + response.status + ": " + errorText);
     }
 
     const message =
@@ -339,19 +112,16 @@ form.addEventListener("submit", async event => {
       "Aika: " + data.time + "\n" +
       "Auton tiedot: " + (data.carinfo || "Ei lisätietoja");
 
-    showNotice("Varauspyyntö tallennettiin onnistuneesti! Avataan WhatsApp.");
+    showNotice("Varaus tallennettiin! WhatsApp avautuu.");
 
-    const whatsappURL =
+    window.location.href =
       "https://wa.me/" + WHATSAPP_NUMBER +
       "?text=" + encodeURIComponent(message);
-
-    // Avataan WhatsApp vasta tallennuksen onnistuttua.
-    window.location.href = whatsappURL;
 
   } catch (error) {
     console.error("Varausvirhe:", error);
     showNotice(
-      "Varausta ei voitu tallentaa. Virhe: " + error.message,
+      "Varausta ei voitu tallentaa: " + error.message,
       true
     );
     submitButton.disabled = false;
@@ -359,5 +129,3 @@ form.addEventListener("submit", async event => {
   }
 });
 </script>
-</body>
-</html>
