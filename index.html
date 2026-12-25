@@ -71,19 +71,34 @@ color:#b8f0cd;border:1px solid #28543a;margin-top:12px}
 .info{padding:14px;border:1px solid var(--line);border-radius:12px;
 color:var(--muted);font-size:13px;margin-top:14px}
 button:disabled{opacity:.55;cursor:not-allowed}
+.admin-orders{display:grid;gap:12px;margin-top:16px}
+.order{border:1px solid var(--line);border-radius:12px;
+padding:14px;background:#0d1117}
+.order-head{display:flex;justify-content:space-between;
+gap:12px;flex-wrap:wrap}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.order-actions select{padding:9px;border-radius:8px;
+background:#0d1117;color:var(--text);border:1px solid var(--line)}
+.small-btn{padding:8px 11px;border-radius:8px;
+border:1px solid var(--line);background:var(--panel2);
+color:var(--text);cursor:pointer}
 footer{border-top:1px solid var(--line);margin-top:42px;
 padding:24px 0;color:var(--muted);font-size:13px}
 @media(max-width:720px){
-.wrap{padding:15px}.top{align-items:flex-start;flex-direction:column}
+.wrap{padding:15px}
+.top{align-items:flex-start;flex-direction:column}
 .hero{grid-template-columns:1fr;padding:40px 0 24px}
-.hero-art{min-height:155px}.car{font-size:78px}
-.cards,.grid2{grid-template-columns:1fr}.nav{width:100%}
+.hero-art{min-height:155px}
+.car{font-size:78px}
+.cards,.grid2{grid-template-columns:1fr}
+.nav{width:100%}
 .nav a{flex:1}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
+
 <header class="top">
   <div class="brand">
     <div class="logo">JT</div>
@@ -96,15 +111,21 @@ padding:24px 0;color:var(--muted);font-size:13px}
     <a href="#etusivu">Etusivu</a>
     <a href="#palvelut">Palvelut</a>
     <a href="#varaa">Varaa aika</a>
+    <a href="#hallinta">Hallinta</a>
   </nav>
 </header>
 
 <main>
+
 <section id="etusivu" class="hero">
   <div>
     <div class="eyebrow">Auton puhdistuspalvelut</div>
-    <h1>Puhtaampi auto.<br><span style="color:#9baaba">Parempi fiilis.</span></h1>
-    <div class="coverage">PALVELEMME JÄRVENPÄÄSSÄ JA HYVINKÄÄLLÄ</div>
+    <h1>Puhtaampi auto.<br>
+      <span style="color:#9baaba">Parempi fiilis.</span>
+    </h1>
+    <div class="coverage">
+      PALVELEMME JÄRVENPÄÄSSÄ JA HYVINKÄÄLLÄ
+    </div>
     <p>Valitse autollesi sopiva puhdistuspalvelu ja lähetä varauspyyntö helposti. Sovitaan sopiva ajankohta ja työn yksityiskohdat.</p>
     <div class="actions">
       <a class="btn primary" href="#varaa">Varaa puhdistus</a>
@@ -119,27 +140,36 @@ padding:24px 0;color:var(--muted);font-size:13px}
 <section class="section" id="palvelut">
   <h2>Palvelut ja hinnat</h2>
   <p class="sub">Valitse sopiva puhdistus autollesi.</p>
+
   <div class="cards">
     <article class="card">
       <span class="tag">Sisätilat</span>
       <h3>Sisätilojen puhdistus</h3>
-      <p class="muted">Auton sisätilojen siistiminen ja puhdistus.</p>
-      <div class="price">20 €</div>
-      <button class="btn choose" type="button" data-service="interior">Valitse palvelu</button>
+      <p class="muted">Auton sisätilojen siistiminen ja puhdistus. Hinta määräytyy auton likaisuuden mukaan.</p>
+      <div class="price">25–30 €</div>
+      <button class="btn choose" type="button" data-service="interior">
+        Valitse palvelu
+      </button>
     </article>
+
     <article class="card">
       <span class="tag">Ulkopinnat</span>
       <h3>Ulkopesu</h3>
-      <p class="muted">Auton ulkopintojen pesu ja siistiminen.</p>
+      <p class="muted">Auton ulkopintojen pesu ja siistiminen. Saatavilla vain kesäkuusta elokuuhun.</p>
       <div class="price">60 €</div>
-      <button class="btn choose" type="button" data-service="exterior">Valitse palvelu</button>
+      <button class="btn choose" type="button" data-service="exterior">
+        Valitse palvelu
+      </button>
     </article>
+
     <article class="card">
       <span class="tag">Koko auto</span>
       <h3>Kokonaispuhdistus</h3>
-      <p class="muted">Sisätilojen puhdistus sekä auton ulkopesu.</p>
+      <p class="muted">Sisätilojen puhdistus sekä auton ulkopesu. Saatavilla vain kesäkuusta elokuuhun.</p>
       <div class="price">80 €</div>
-      <button class="btn choose" type="button" data-service="full">Valitse palvelu</button>
+      <button class="btn choose" type="button" data-service="full">
+        Valitse palvelu
+      </button>
     </article>
   </div>
 </section>
@@ -148,18 +178,22 @@ padding:24px 0;color:var(--muted);font-size:13px}
   <div class="eyebrow">Ajanvaraus</div>
   <h2>Varaa auton puhdistus</h2>
   <p class="sub">Täytä tiedot ja lähetä varauspyyntö.</p>
+
   <div class="panel">
     <form id="bookingForm">
       <div class="grid2">
         <div class="field">
           <label for="customer">Nimi</label>
-          <input id="customer" required autocomplete="name" placeholder="Etunimi ja sukunimi">
+          <input id="customer" required autocomplete="name"
+            placeholder="Etunimi ja sukunimi">
         </div>
         <div class="field">
           <label for="phone">Puhelinnumero</label>
-          <input id="phone" required type="tel" autocomplete="tel" placeholder="Puhelinnumero">
+          <input id="phone" required type="tel" autocomplete="tel"
+            placeholder="Puhelinnumero">
         </div>
       </div>
+
       <div class="field">
         <label for="area">Palvelualue</label>
         <select id="area" required>
@@ -168,14 +202,24 @@ padding:24px 0;color:var(--muted);font-size:13px}
           <option value="Hyvinkää">Hyvinkää</option>
         </select>
       </div>
+
       <div class="field">
         <label for="service">Palvelu</label>
         <select id="service" required>
-          <option value="interior">Sisätilojen puhdistus · 20 €</option>
-          <option value="exterior">Ulkopesu · 60 €</option>
-          <option value="full">Kokonaispuhdistus · 80 €</option>
+          <option value="interior">Sisätilojen puhdistus · 25–30 €</option>
+          <option value="exterior">Ulkopesu · 60 € (vain kesäisin)</option>
+          <option value="full">Kokonaispuhdistus · 80 € (vain kesäisin)</option>
         </select>
       </div>
+
+      <div class="field" id="dirtinessField">
+        <label for="dirtiness">Sisätilojen likaisuus</label>
+        <select id="dirtiness">
+          <option value="25">Normaali likaisuus · 25 €</option>
+          <option value="30">Tavallista likaisempi · 30 €</option>
+        </select>
+      </div>
+
       <div class="grid2">
         <div class="field">
           <label for="date">Toivottu päivä</label>
@@ -186,18 +230,63 @@ padding:24px 0;color:var(--muted);font-size:13px}
           <input id="time" type="time" required>
         </div>
       </div>
+
       <div class="field">
         <label for="carinfo">Auton tiedot ja lisätiedot (valinnainen)</label>
-        <textarea id="carinfo" placeholder="Esim. auton merkki, malli ja lisätoiveet"></textarea>
+        <textarea id="carinfo"
+          placeholder="Esim. auton merkki, malli ja lisätoiveet"></textarea>
       </div>
-      <button class="btn primary" id="submitButton" type="submit">Lähetä varauspyyntö</button>
+
+      <button class="btn primary" id="submitButton" type="submit">
+        Lähetä varauspyyntö
+      </button>
       <div id="formNotice" aria-live="polite"></div>
     </form>
   </div>
+
   <div class="info">
     Varauspyyntö tallennetaan tietokantaan. Sen jälkeen WhatsApp avautuu valmiilla viestillä. Varaus vahvistetaan erikseen.
   </div>
 </section>
+
+<section class="section" id="hallinta">
+  <div class="eyebrow">Ylläpito</div>
+  <h2>Varausten hallinta</h2>
+  <p class="sub">Kirjaudu ylläpitäjän tunnuksella nähdäksesi saapuneet varauspyynnöt.</p>
+
+  <div class="panel">
+    <form id="adminLoginForm">
+      <div class="field">
+        <label for="adminEmail">Ylläpitäjän sähköposti</label>
+        <input id="adminEmail" type="email" autocomplete="username"
+          required placeholder="Sähköposti">
+      </div>
+      <div class="field">
+        <label for="adminPassword">Salasana</label>
+        <input id="adminPassword" type="password"
+          autocomplete="current-password" required placeholder="Salasana">
+      </div>
+      <button class="btn primary" id="adminLoginButton" type="submit">
+        Kirjaudu sisään
+      </button>
+    </form>
+
+    <div id="adminNotice" aria-live="polite"></div>
+
+    <div id="adminDashboard" hidden>
+      <div class="actions">
+        <button class="btn" id="refreshOrders" type="button">
+          Päivitä tilaukset
+        </button>
+        <button class="btn" id="adminLogout" type="button">
+          Kirjaudu ulos
+        </button>
+      </div>
+      <div id="ordersList" class="admin-orders"></div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -213,7 +302,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_kcitIk07thHz5fIUzVILDQ_CXfPAAKe
 const WHATSAPP_NUMBER = "358406696794";
 
 const prices = {
-  interior: 20,
+  interior: 25,
   exterior: 60,
   full: 80
 };
@@ -225,6 +314,9 @@ const labels = {
 };
 
 const form = document.getElementById("bookingForm");
+const serviceInput = document.getElementById("service");
+const dirtinessField = document.getElementById("dirtinessField");
+const dirtinessInput = document.getElementById("dirtiness");
 const notice = document.getElementById("formNotice");
 const submitButton = document.getElementById("submitButton");
 const dateInput = document.getElementById("date");
@@ -234,9 +326,56 @@ function showNotice(message, isError = false) {
   notice.textContent = message;
 }
 
+function isSummerDate(value) {
+  if (!value) return true;
+  const month = Number(value.slice(5, 7));
+  return month >= 6 && month <= 8;
+}
+
+function updateSeasonOptions() {
+  const summer = isSummerDate(dateInput.value);
+
+  for (const option of serviceInput.options) {
+    if (option.value === "exterior" || option.value === "full") {
+      option.disabled = !summer;
+    }
+  }
+
+  if (!summer &&
+      (serviceInput.value === "exterior" || serviceInput.value === "full")) {
+    serviceInput.value = "interior";
+    updateDirtinessVisibility();
+    showNotice(
+      "Ulkopesu ja kokonaispuhdistus ovat varattavissa vain kesäkuusta elokuuhun.",
+      true
+    );
+  }
+}
+
+function updateDirtinessVisibility() {
+  dirtinessField.hidden = serviceInput.value !== "interior";
+}
+
+serviceInput.addEventListener("change", updateDirtinessVisibility);
+dateInput.addEventListener("change", updateSeasonOptions);
+updateDirtinessVisibility();
+
 document.querySelectorAll(".choose").forEach(button => {
   button.addEventListener("click", () => {
-    document.getElementById("service").value = button.dataset.service;
+    const chosen = button.dataset.service;
+
+    if ((chosen === "exterior" || chosen === "full") &&
+        dateInput.value && !isSummerDate(dateInput.value)) {
+      showNotice(
+        "Ulkopesu ja kokonaispuhdistus ovat saatavilla vain kesäkuusta elokuuhun.",
+        true
+      );
+      document.getElementById("varaa").scrollIntoView({behavior:"smooth"});
+      return;
+    }
+
+    serviceInput.value = chosen;
+    updateDirtinessVisibility();
     document.getElementById("varaa").scrollIntoView({behavior:"smooth"});
   });
 });
@@ -245,8 +384,8 @@ const today = new Date();
 const localToday = new Date(
   today.getTime() - today.getTimezoneOffset() * 60000
 ).toISOString().slice(0, 10);
-dateInput.min = localToday;
 
+dateInput.min = localToday;
 document.getElementById("year").textContent = new Date().getFullYear();
 
 form.addEventListener("submit", async event => {
@@ -258,7 +397,7 @@ form.addEventListener("submit", async event => {
     name: document.getElementById("customer").value.trim(),
     phone: document.getElementById("phone").value.trim(),
     area: document.getElementById("area").value,
-    service: document.getElementById("service").value,
+    service: serviceInput.value,
     date: dateInput.value,
     time: document.getElementById("time").value,
     carinfo: document.getElementById("carinfo").value.trim()
@@ -269,10 +408,23 @@ form.addEventListener("submit", async event => {
     return;
   }
 
+  if ((data.service === "exterior" || data.service === "full") &&
+      !isSummerDate(data.date)) {
+    showNotice(
+      "Ulkopesu ja kokonaispuhdistus ovat saatavilla vain kesäkuusta elokuuhun.",
+      true
+    );
+    return;
+  }
+
   if (data.date < localToday) {
     showNotice("Valitse tuleva päivämäärä.", true);
     return;
   }
+
+  const finalPrice = data.service === "interior"
+    ? Number(dirtinessInput.value)
+    : prices[data.service];
 
   submitButton.disabled = true;
   submitButton.textContent = "Tallennetaan...";
@@ -293,7 +445,7 @@ form.addEventListener("submit", async event => {
           phone: data.phone,
           area: data.area,
           service: data.service,
-          price: prices[data.service],
+          price: finalPrice,
           requested_date: data.date,
           requested_time: data.time,
           car_info: data.carinfo || null,
@@ -314,12 +466,14 @@ form.addEventListener("submit", async event => {
       "Puhelin: " + data.phone + "\n" +
       "Paikkakunta: " + data.area + "\n" +
       "Palvelu: " + labels[data.service] + "\n" +
-      "Hinta: " + prices[data.service] + " €\n" +
+      "Hinta: " + finalPrice + " €\n" +
       "Päivä: " + data.date + "\n" +
       "Aika: " + data.time + "\n" +
       "Auton tiedot: " + (data.carinfo || "Ei lisätietoja");
 
-    showNotice("Varauspyyntö tallennettiin onnistuneesti! Avataan WhatsApp.");
+    showNotice(
+      "Varauspyyntö tallennettiin onnistuneesti! Avataan WhatsApp."
+    );
 
     const whatsappURL =
       "https://wa.me/" + WHATSAPP_NUMBER +
@@ -336,6 +490,223 @@ form.addEventListener("submit", async event => {
     submitButton.disabled = false;
     submitButton.textContent = "Yritä uudelleen";
   }
+});
+
+// YLLÄPIDON KIRJAUTUMINEN JA TILAUKSET
+
+let adminAccessToken = null;
+
+const adminLoginForm = document.getElementById("adminLoginForm");
+const adminNotice = document.getElementById("adminNotice");
+const adminDashboard = document.getElementById("adminDashboard");
+const ordersList = document.getElementById("ordersList");
+
+function showAdminNotice(message, isError = false) {
+  adminNotice.className = isError ? "notice error" : "notice";
+  adminNotice.textContent = message;
+}
+
+async function loadOrders() {
+  if (!adminAccessToken) return;
+
+  ordersList.textContent = "Ladataan varauksia...";
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/bookings?select=*&order=created_at.desc",
+      {
+        headers: {
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": "Bearer " + adminAccessToken
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Varausten haku epäonnistui (" + response.status + ").");
+    }
+
+    const orders = await response.json();
+    ordersList.replaceChildren();
+
+    if (!orders.length) {
+      ordersList.textContent = "Ei vielä varauksia.";
+      return;
+    }
+
+    for (const order of orders) {
+      const card = document.createElement("article");
+      card.className = "order";
+
+      const head = document.createElement("div");
+      head.className = "order-head";
+
+      const title = document.createElement("strong");
+      title.textContent = "#" + order.id + " · " + order.customer_name;
+
+      const status = document.createElement("span");
+      status.className = "tag";
+      status.textContent = "Tila: " + order.status;
+
+      head.append(title, status);
+
+      const details = document.createElement("p");
+      details.className = "muted";
+      details.style.whiteSpace = "pre-line";
+
+      const serviceNames = {
+        interior: "Sisätilojen puhdistus",
+        exterior: "Ulkopesu",
+        full: "Kokonaispuhdistus"
+      };
+
+      details.textContent =
+        "Puhelin: " + order.phone + " | " + order.area + "\n" +
+        "Palvelu: " + (serviceNames[order.service] || order.service) +
+        " | Hinta: " + order.price + " €\n" +
+        "Ajankohta: " + order.requested_date +
+        " klo " + String(order.requested_time).slice(0, 5) +
+        (order.car_info ? "\nAuton tiedot: " + order.car_info : "");
+
+      const actions = document.createElement("div");
+      actions.className = "order-actions";
+
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", "Varaustilanne");
+
+      const statuses = [
+        ["new", "Uusi"],
+        ["confirmed", "Vahvistettu"],
+        ["completed", "Valmis"],
+        ["cancelled", "Peruttu"]
+      ];
+
+      for (const [value, label] of statuses) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+
+        if (order.status === value) {
+          option.selected = true;
+        }
+
+        select.append(option);
+      }
+
+      const save = document.createElement("button");
+      save.className = "small-btn";
+      save.type = "button";
+      save.textContent = "Tallenna tila";
+
+      save.addEventListener("click", async () => {
+        save.disabled = true;
+
+        try {
+          const update = await fetch(
+            SUPABASE_URL + "/rest/v1/bookings?id=eq." +
+            encodeURIComponent(order.id),
+            {
+              method: "PATCH",
+              headers: {
+                "Content-Type": "application/json",
+                "apikey": SUPABASE_PUBLISHABLE_KEY,
+                "Authorization": "Bearer " + adminAccessToken,
+                "Prefer": "return=minimal"
+              },
+              body: JSON.stringify({
+                status: select.value
+              })
+            }
+          );
+
+          if (!update.ok) {
+            throw new Error(
+              "Tilaa ei voitu päivittää (" + update.status + ")."
+            );
+          }
+
+          showAdminNotice(
+            "Varauksen #" + order.id + " tila päivitettiin."
+          );
+
+          await loadOrders();
+
+        } catch (error) {
+          showAdminNotice(error.message, true);
+          save.disabled = false;
+        }
+      });
+
+      actions.append(select, save);
+      card.append(head, details, actions);
+      ordersList.append(card);
+    }
+
+  } catch (error) {
+    ordersList.replaceChildren();
+    showAdminNotice(error.message, true);
+  }
+}
+
+adminLoginForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("adminLoginButton");
+  button.disabled = true;
+  showAdminNotice("Kirjaudutaan...");
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/auth/v1/token?grant_type=password",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({
+          email: document.getElementById("adminEmail").value.trim(),
+          password: document.getElementById("adminPassword").value
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.msg || result.message ||
+        "Kirjautuminen epäonnistui. Tarkista tunnukset."
+      );
+    }
+
+    adminAccessToken = result.access_token;
+    adminDashboard.hidden = false;
+    adminLoginForm.hidden = true;
+    document.getElementById("adminPassword").value = "";
+
+    showAdminNotice("Kirjautuminen onnistui.");
+    await loadOrders();
+
+  } catch (error) {
+    showAdminNotice(error.message, true);
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.getElementById("refreshOrders").addEventListener(
+  "click",
+  loadOrders
+);
+
+document.getElementById("adminLogout").addEventListener("click", () => {
+  adminAccessToken = null;
+  adminDashboard.hidden = true;
+  adminLoginForm.hidden = false;
+  ordersList.replaceChildren();
+  showAdminNotice("Kirjauduit ulos.");
 });
 </script>
 </body>
